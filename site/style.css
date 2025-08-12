@@ -31,6 +31,10 @@ body {
     font-size: 12px;
 }
 
+section.inputs {
+    width: 80%;
+}
+
 h1, h2, h3 {
     text-align: center;
 }
@@ -58,11 +62,16 @@ ol {
     padding: 0;
 
     counter-reset: counter 0;
+
+    display: flex;
+    flex-flow: column wrap;
+    max-height: 475px;
+    gap: 1ex 5ex;
+
+    overflow-x: auto;
 }
 
 li {
-    width: 100%;
-
     display: flex;
     flex-flow: row nowrap;
     gap: 1em;

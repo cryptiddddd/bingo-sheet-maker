@@ -6,6 +6,13 @@ Quick and dirty interface for building bingo sheet PDFs.
 
 Built for my personal games with friends, to standardize and simplify my bingo sheeting process.
 
+## To-Do List
+
+- [ ] Documentation (see [technical notes](#technical-notes))
+- [ ] CSS hints
+- [ ] Pre-built templates
+- [ ] Live preview
+
 
 ## Usage
 
