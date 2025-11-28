@@ -18,7 +18,11 @@ const predictionFields = itemListInputs[0];
 const freeSpaceFields = itemListInputs[1];
 
 
-const cssTemplate = `#title {
+const cssTemplate = `:root {
+
+}
+
+#title {
     
 }
 

@@ -27,14 +27,14 @@ export class ListInput {
 
         // connect everything.
         this.addBtn.addEventListener("click", this.addItem.bind(this));
-        this.__connectRmBtn(this.list.firstElementChild as HTMLLIElement);
-        this.__addShortcuts(this.list.firstElementChild as HTMLLIElement);
+        this.connectRmBtn(this.list.firstElementChild as HTMLLIElement);
+        this.addShortcuts(this.list.firstElementChild as HTMLLIElement);
 
         this.clearBtn.addEventListener("click", this.clearList.bind(this));
     
     }
 
-    __connectRmBtn(itemElem: HTMLLIElement) {
+    private connectRmBtn(itemElem: HTMLLIElement): void {
         const rmBtn = itemElem.getElementsByClassName(REMOVE_CLASS)[0] as HTMLButtonElement;
 
         if (rmBtn) {
@@ -42,7 +42,7 @@ export class ListInput {
         }
     }
 
-    __addShortcuts(itemElem: HTMLLIElement) {
+    private addShortcuts(itemElem: HTMLLIElement): void {
         // create actions
         const addItem = this.addItem.bind(this);
         
@@ -60,8 +60,8 @@ export class ListInput {
         (newBaby.firstElementChild as HTMLInputElement).id = `${this.keyWord}-${this.idxCount}`;
         
         // also update remove button
-        this.__connectRmBtn(newBaby);
-        this.__addShortcuts(newBaby);
+        this.connectRmBtn(newBaby);
+        this.addShortcuts(newBaby);
         
         this.list.appendChild(newBaby);
         this.labelElem.htmlFor = (newBaby.firstElementChild as HTMLInputElement).id;
@@ -73,7 +73,7 @@ export class ListInput {
      * 
      * @param idxID note that this refers to the id label, not the position.
      */
-    removeItem(idxID: number) {
+    removeItem(idxID: number): void {
         const input = document.getElementById(`${this.keyWord}-${idxID}`);
 
         if (!input) return;
@@ -85,7 +85,7 @@ export class ListInput {
         this.labelElem.htmlFor = (this.list.lastElementChild?.firstElementChild as HTMLInputElement).id;
     }
 
-    clearList() {
+    clearList(): void {
         // remove all
         this.list.replaceChildren();
 

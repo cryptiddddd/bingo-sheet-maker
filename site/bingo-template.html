@@ -10,6 +10,9 @@
         :root {
             --main: black;
             --bg: white;
+
+            --border-width: 1px;
+            --border-color: var(--main);
         }
 
         @page {
@@ -46,7 +49,7 @@
         
         .cell, .bingo-board {
             background: var(--bg);
-            border: 1px solid var(--main);
+            border: var(--border-width) solid var(--border-color);
         }
 
         .cell {
