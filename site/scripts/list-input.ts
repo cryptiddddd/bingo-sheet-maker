@@ -42,6 +42,7 @@ export class ListInput {
         }
     }
 
+    // Adds shortcuts to each indivisual input.
     private addShortcuts(itemElem: HTMLLIElement): void {
         // create actions
         const addItem = this.addItem.bind(this);
@@ -51,7 +52,18 @@ export class ListInput {
         // bind
         input.addEventListener("keyup", (ev: KeyboardEvent) => {
             if (ev.key === "Enter") addItem().focus();
-        })
+        });
+
+        // pastes...
+        input.addEventListener("paste", (event: ClipboardEvent) => {
+            event.preventDefault();
+            let paste: string = (event.clipboardData || (window as any).clipboardData)?.getData("text");
+            let entries = paste.split("\n");
+            input.value = entries[0];
+            for (let line of entries.splice(1)) {
+                addItem().value = line;
+            }
+        });
     }
 
     addItem(): HTMLInputElement {
