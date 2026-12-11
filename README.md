@@ -10,10 +10,11 @@ Built for my personal games with friends, to standardize and simplify my bingo s
 ## To-Do List
 
 - [ ] Documentation (see [technical notes](#technical-notes))
-- [ ] CSS hints
+- [ ] CSS hints -> (?)
 - [ ] "Welcome" popup (note keyboard shortcuts, pending bugs, etc.)
-- [ ] Pre-built templates
-- [ ] Live preview
+- [ ] Pre-built templates / CSS themes
+- [ ] Live preview / Preview button
+- [ ] Upload font for usage ("upload" -- just connects it to the jspdf using doc.addFont())
 
 
 ## Usage
